@@ -142,8 +142,6 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [newton-fractal-lab](./newton-fractal-lab) | Complex-plane Newton basin renderer with damped iteration and deterministic ASCII/PPM output (Python stdlib) |
 | [privacy-budget-lab](./privacy-budget-lab) | Differential privacy sandbox for clipped sums, Laplace mechanisms, and sequential budget composition (Python stdlib) |
 | [spectral-music-lab](./spectral-music-lab) | Dependency-free PCM WAV spectral analysis with radix-2 FFT, peak picking, RMS, and centroid (Python) |
-
----
 | [exam-timetabler](./exam-timetabler) | Deterministic DSATUR conflict-graph exam scheduling with JSON input and slot limits (Python stdlib) |
 | [planar-ik-lab](./planar-ik-lab) | Planar robot-arm forward and damped inverse kinematics with bounded iterative solving (Python stdlib) |
 | [voxel-mesher](./voxel-mesher) | Sparse voxel boundary extraction, greedy material-aware quad merging, and indexed OBJ export (Python stdlib) |
@@ -155,3 +153,4 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [mvcc-lab](./mvcc-lab) | Deterministic multiversion concurrency control simulator with snapshot reads and optimistic conflict detection (Python stdlib) |
 | [dsp-synth](./dsp-synth) | Dependency-free polyphonic oscillator synthesizer with ADSR envelopes and PCM WAV output (Python stdlib) |
 | [lsm-tree-lab](./lsm-tree-lab) | In-memory log-structured merge tree with sorted runs, tombstones, prefix scans, and compaction (Python stdlib) |
+| [delta-debugger](./delta-debugger) | Predicate-preserving input minimization with ddmin, structured reducers, JSON CLI, and test accounting (Python stdlib) |
