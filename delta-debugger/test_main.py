@@ -13,6 +13,10 @@ class DdminTests(unittest.TestCase):
         self.assertEqual(len(result.items), 3)
         self.assertEqual(result.tests > 0, True)
 
+    def test_minimizer_can_return_empty_when_predicate_allows_it(self):
+        result = ddmin([1], lambda xs: len(xs) <= 1)
+        self.assertEqual(result.items, [])
+
     def test_false_initial_predicate_rejected(self):
         with self.assertRaises(ValueError):
             ddmin([1], lambda _: False)

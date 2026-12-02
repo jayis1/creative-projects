@@ -44,7 +44,7 @@ def ddmin(items: Sequence[T], predicate: Callable[[list[T]], bool], *, max_tests
         reduced = False
         for start in range(0, len(current), chunk_size):
             candidate = current[:start] + current[start + chunk_size:]
-            if candidate and check(candidate):
+            if check(candidate):
                 current = candidate
                 granularity = max(granularity - 1, 2)
                 reduced = True

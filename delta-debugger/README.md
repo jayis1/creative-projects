@@ -26,6 +26,10 @@ python3 -m unittest -v
 
 Allowed CLI predicates are `{"contains": value}` and `{"min_length": nonnegative_integer}`. The JSON input must be an array. Files are read-only; the program prints JSON to stdout.
 
+## Known Issues (Resolved)
+
+- The reducer skipped empty complements, so it could not produce the smallest valid result when the empty input still satisfied the predicate. A reproducer with `[1]` and `len(xs) <= 1` failed before the fix; ddmin now tests empty candidates, with regression coverage.
+
 ## Limits
 
-The CLI intentionally does not import/run arbitrary test commands. Wire the Python API to a carefully controlled predicate in your own test harness. A predicate may be expensive or have side effects; bound it externally if needed. The algorithm is not guaranteed to find a globally smallest input.
+The CLI intentionally does not import/run arbitrary test commands. Wire the Python API to a carefully controlled predicate in your own test harness. A predicate may be expensive or have side effects; bound it externally if needed. The predicate must be deterministic and should behave consistently as items are removed; the algorithm is not guaranteed to find a globally smallest input. Empty reductions are permitted when the predicate still passes.
