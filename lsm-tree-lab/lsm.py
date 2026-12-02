@@ -87,6 +87,18 @@ class LSMTree:
                 result.append((key, value))
         return result
 
+    def range_scan(self, start: str, end: str) -> list[tuple[str, str]]:
+        """Return visible key/value pairs in the half-open interval [start, end)."""
+        self._validate_key(start)
+        self._validate_key(end)
+        if start > end:
+            raise ValueError("start must not be greater than end")
+        keys = set(self._memtable)
+        for run in self._runs:
+            keys.update(key for key, _ in run)
+        return [(key, value) for key in sorted(keys) if start <= key < end
+                if (value := self.get(key)) is not None]
+
     @staticmethod
     def _validate_key(key: str) -> None:
         if not isinstance(key, str):

@@ -34,6 +34,15 @@ class LSMTests(unittest.TestCase):
             db.put(k, k.upper())
         self.assertEqual(db.scan("ca"), [("car", "CAR"), ("cat", "CAT")])
 
+    def test_range_scan_half_open_and_tombstones(self):
+        db = LSMTree(2)
+        for key in ("a", "b", "c", "d"):
+            db.put(key, key.upper())
+        db.delete("c")
+        self.assertEqual(db.range_scan("b", "d"), [("b", "B")])
+        with self.assertRaises(ValueError):
+            db.range_scan("z", "a")
+
     def test_invalid_inputs(self):
         with self.assertRaises(ValueError):
             LSMTree(0)

@@ -4,7 +4,7 @@ An executable, dependency-free log-structured merge-tree model. It combines a bo
 
 ## How it works
 
-Writes receive a monotonically increasing sequence number. Once the memtable reaches its configured distinct-key limit, it is flushed as a lexically sorted immutable run. Reads check the memtable first, then binary-search runs from newest to oldest. Deletions are represented as tombstones so older values cannot reappear. Compaction merges runs and retains each key's newest sequence.
+Writes receive a monotonically increasing sequence number. Once the memtable reaches its configured distinct-key limit, it is flushed as a lexically sorted immutable run. Reads check the memtable first, then binary-search runs from newest to oldest. Deletions are tombstones; compaction merges runs and retains each key's newest sequence. `range_scan(start, end)` returns visible keys in the half-open lexical interval `[start, end)`; reversed bounds raise `ValueError`. Prefix scanning remains available via `scan(prefix)`.
 
 This is an in-memory educational model; it does not persist data or implement an on-disk SSTable format.
 
