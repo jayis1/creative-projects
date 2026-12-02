@@ -154,3 +154,4 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [phylo-tree-lab](./phylo-tree-lab) | Rooted Newick parser and Fitch parsimony scorer for aligned sequences (Python stdlib) |
 | [mvcc-lab](./mvcc-lab) | Deterministic multiversion concurrency control simulator with snapshot reads and optimistic conflict detection (Python stdlib) |
 | [dsp-synth](./dsp-synth) | Dependency-free polyphonic oscillator synthesizer with ADSR envelopes and PCM WAV output (Python stdlib) |
+| [lsm-tree-lab](./lsm-tree-lab) | In-memory log-structured merge tree with sorted runs, tombstones, prefix scans, and compaction (Python stdlib) |

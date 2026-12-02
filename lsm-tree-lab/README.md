@@ -1,0 +1,31 @@
+# LSM Tree Lab
+
+An executable, dependency-free log-structured merge-tree model. It combines a bounded-by-distinct-keys memtable with immutable sorted runs, newest-first reads, tombstones, prefix scans, and compaction.
+
+## How it works
+
+Writes receive a monotonically increasing sequence number. Once the memtable reaches its configured distinct-key limit, it is flushed as a lexically sorted immutable run. Reads check the memtable first, then binary-search runs from newest to oldest. Deletions are represented as tombstones so older values cannot reappear. Compaction merges runs and retains each key's newest sequence.
+
+This is an in-memory educational model; it does not persist data or implement an on-disk SSTable format.
+
+## Usage
+
+```python
+from lsm import LSMTree
+
+db = LSMTree(memtable_limit=3)
+db.put("user:7", "Ada")
+db.put("user:8", "Lin")
+db.delete("user:8")
+print(db.get("user:7"))  # Ada
+print(db.scan("user:"))  # [('user:7', 'Ada')]
+db.compact()
+```
+
+Run the test suite from this directory:
+
+```sh
+python3 -m unittest -v
+```
+
+Python 3.10+; standard library only.
