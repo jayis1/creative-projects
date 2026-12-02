@@ -4,7 +4,7 @@ A dependency-free input minimizer for shrinking failing test cases. The classic 
 
 ## How it works
 
-The reducer begins with two partitions, tries each complement, then increases granularity when no reduction succeeds. Successful reductions reduce granularity to search more precisely. Predicate calls are counted. The predicate should be deterministic; non-monotonic predicates can produce unintuitive but still predicate-checked results.
+The reducer begins with two partitions, tries each complement, then increases granularity when no reduction succeeds. Successful reductions reduce granularity to search more precisely. Predicate calls are counted. The Python API also accepts `max_tests=N` to cap predicate executions; exhaustion raises `RuntimeError` rather than returning an unverified partial reduction. The bound includes the initial predicate check and must be a positive integer.
 
 ## Usage
 

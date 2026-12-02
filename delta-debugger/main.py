@@ -17,17 +17,22 @@ class Result:
     removed: int
 
 
-def ddmin(items: Sequence[T], predicate: Callable[[list[T]], bool]) -> Result:
-    """Return a 1-minimal subsequence satisfying predicate (classic ddmin).
+def ddmin(items: Sequence[T], predicate: Callable[[list[T]], bool], *, max_tests: int | None = None) -> Result:
+    """Return a 1-minimal subsequence satisfying predicate.
 
-    The predicate must be deterministic and monotonic enough for reduction;
-    it is called only with subsequences preserving original order.
+    ``max_tests`` bounds costly or user-controlled predicate calls. If the
+    budget expires, ``RuntimeError`` is raised rather than returning a partial
+    result that could be mistaken for minimal.
     """
+    if max_tests is not None and (type(max_tests) is not int or max_tests < 1):
+        raise ValueError("max_tests must be a positive integer")
     current = list(items)
     tests = 0
 
     def check(candidate: list[T]) -> bool:
         nonlocal tests
+        if max_tests is not None and tests >= max_tests:
+            raise RuntimeError("predicate test budget exhausted")
         tests += 1
         return bool(predicate(candidate))
 

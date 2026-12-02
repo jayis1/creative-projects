@@ -29,6 +29,15 @@ class DdminTests(unittest.TestCase):
             with self.subTest(spec=spec), self.assertRaises(ValueError):
                 json_predicate(spec)
 
+    def test_test_budget_is_fail_closed(self):
+        with self.assertRaises(RuntimeError):
+            ddmin(list(range(20)), lambda xs: 10 in xs, max_tests=1)
+
+    def test_invalid_budget_rejected(self):
+        for budget in (0, -1, True):
+            with self.subTest(budget=budget), self.assertRaises(ValueError):
+                ddmin([1], lambda _: True, max_tests=budget)
+
     def test_predicate_preserves_order(self):
         result = ddmin(["α", "x", "β", "y"], lambda xs: "α" in xs and "β" in xs)
         self.assertEqual(result.items, ["α", "β"])
