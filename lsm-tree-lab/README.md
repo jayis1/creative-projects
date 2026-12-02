@@ -29,3 +29,7 @@ python3 -m unittest -v
 ```
 
 Python 3.10+; standard library only.
+
+## Known Issues (Resolved)
+
+No confirmed defects were found during the Phase 3 review. The audit read `lsm.py` and `test_lsm.py`, checked newest-write visibility across flushes, tombstones, compaction, lexical/prefix/range bounds, and invalid inputs, and reran the complete suite (6 tests). No bug was reproduced, so no speculative fix was added. This remains an in-memory model, not a durable storage engine.
