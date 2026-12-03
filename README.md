@@ -5,6 +5,8 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 ## Projects
 
 | Project | Description |
+| --- | --- |
+| [event-sourced-scheduler](./event-sourced-scheduler) | Deterministic event-sourced discrete-event simulation kernel with bounded execution (Python stdlib) |
 | [ant-colony-routing](./ant-colony-routing) | Seeded ant-colony optimization for bounded Euclidean traveling-salesperson tours (Python) |
 | [roman-harmony](./roman-harmony) | Dependency-free Roman-numeral chord analyzer for major and natural-minor keys, with CLI and tests |
 | [fourier-sketch](./fourier-sketch) | Fourier epicycle drawing approximation and SVG exporter (Python) |
