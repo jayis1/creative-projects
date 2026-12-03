@@ -154,3 +154,4 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [dsp-synth](./dsp-synth) | Dependency-free polyphonic oscillator synthesizer with ADSR envelopes and PCM WAV output (Python stdlib) |
 | [lsm-tree-lab](./lsm-tree-lab) | In-memory log-structured merge tree with sorted runs, tombstones, prefix scans, and compaction (Python stdlib) |
 | [delta-debugger](./delta-debugger) | Predicate-preserving input minimization with ddmin, structured reducers, JSON CLI, and test accounting (Python stdlib) |
+| [homography-lab](./homography-lab) | Dependency-free planar projective transform fitting and coordinate mapping (Python stdlib) |
