@@ -41,6 +41,28 @@ class Scheduler:
         heapq.heappush(self._queue, event)
         return event
 
+    def schedule_many(self, events: Iterable[tuple[int, str, str]]) -> tuple[Event, ...]:
+        """Schedule a batch atomically: invalid input leaves queue and IDs unchanged."""
+        batch = list(events)
+        for item in batch:
+            if not isinstance(item, tuple) or len(item) != 3:
+                raise ValueError("each event must be a (time, kind, payload) tuple")
+            time, kind, payload = item
+            if not isinstance(time, int) or isinstance(time, bool):
+                raise TypeError("time must be an integer")
+            if time < self.now:
+                raise ValueError("cannot schedule an event in the past")
+            if kind not in self._handlers:
+                raise ValueError(f"no handler registered for {kind!r}")
+            if not isinstance(payload, str):
+                raise TypeError("payload must be a string")
+        created = tuple(Event(time, self._sequence + offset, kind, payload)
+                        for offset, (time, kind, payload) in enumerate(batch))
+        for event in created:
+            heapq.heappush(self._queue, event)
+        self._sequence += len(created)
+        return created
+
     def run(self, until: int | None = None, max_events: int = 100_000) -> list[Event]:
         """Process events through inclusive ``until``; leave later work queued."""
         if until is not None and (not isinstance(until, int) or until < self.now):

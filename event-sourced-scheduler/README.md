@@ -28,8 +28,8 @@ print(sim.run(until=12))  # arrival at 10 and departure at 13 remains pending
 print(sim.pending)
 ```
 
-Times must be integer ticks; delays must be nonnegative integers. Event kinds must be registered before scheduling. `log` contains processed events, `now` is simulation time, and `pending` returns a sorted immutable snapshot. The simulation is single-process and keeps its log and pending queue in memory; persistence, cancellation, and parallel event handlers are intentionally out of scope.
+Times must be integer ticks; delays must be nonnegative integers. Event kinds must be registered before scheduling. `schedule_many(iterable)` validates a batch before changing the queue, so malformed batches cannot partially schedule work; accepted events receive consecutive stable sequence numbers. `log` contains processed events, `now` is simulation time, and `pending` returns a sorted immutable snapshot. The simulation is single-process and keeps its log and pending queue in memory; persistence, cancellation, and parallel event handlers are intentionally out of scope.
 
 ## Tests
 
-`python3 -m unittest -v` covers deterministic ordering, inclusive time limits, invalid input, bounded self-scheduling, and the executable demo.
+`python3 -m unittest -v` covers deterministic ordering, inclusive time limits, invalid input, bounded self-scheduling, atomic batch scheduling, and the executable demo.
