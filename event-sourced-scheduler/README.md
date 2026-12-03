@@ -28,7 +28,11 @@ print(sim.run(until=12))  # arrival at 10 and departure at 13 remains pending
 print(sim.pending)
 ```
 
-Times must be integer ticks; delays must be nonnegative integers. Event kinds must be registered before scheduling. `schedule_many(iterable)` validates a batch before changing the queue, so malformed batches cannot partially schedule work; accepted events receive consecutive stable sequence numbers. `log` contains processed events, `now` is simulation time, and `pending` returns a sorted immutable snapshot. The simulation is single-process and keeps its log and pending queue in memory; persistence, cancellation, and parallel event handlers are intentionally out of scope.
+Times must be integer ticks; delays must be nonnegative integers. Event kinds must be registered before scheduling, and payloads must be strings. `schedule_many(iterable)` validates a batch before changing the queue, so malformed batches cannot partially schedule work; accepted events receive consecutive stable sequence numbers. `log` contains processed events, `now` is simulation time, and `pending` returns a sorted immutable snapshot. The simulation is single-process and keeps its log and pending queue in memory; persistence, cancellation, and parallel event handlers are intentionally out of scope.
+
+## Known Issues (Resolved)
+
+- `schedule` previously accepted non-string payloads, allowing malformed events to enter the queue. A regression test reproduced the missing `TypeError`; scheduling now rejects these inputs before allocating a sequence number or changing the queue.
 
 ## Tests
 

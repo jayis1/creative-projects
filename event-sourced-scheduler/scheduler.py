@@ -34,6 +34,10 @@ class Scheduler:
             raise TypeError("time must be an integer")
         if time < self.now:
             raise ValueError("cannot schedule an event in the past")
+        if not isinstance(kind, str) or not kind:
+            raise ValueError("event kind must be a nonempty string")
+        if not isinstance(payload, str):
+            raise TypeError("payload must be a string")
         if kind not in self._handlers:
             raise ValueError(f"no handler registered for {kind!r}")
         event = Event(time, self._sequence, kind, payload)

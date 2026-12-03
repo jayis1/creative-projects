@@ -25,6 +25,8 @@ class SchedulerTests(unittest.TestCase):
     def test_invalid_inputs(self):
         sim = Scheduler()
         sim.on("x", lambda e: None)
+        with self.assertRaises(TypeError):
+            sim.schedule(0, "x", 42)
         for args, error in [((True, "x", ""), TypeError), ((-1, "x", ""), ValueError),
                             ((0, "missing", ""), ValueError)]:
             with self.subTest(args=args), self.assertRaises(error):
