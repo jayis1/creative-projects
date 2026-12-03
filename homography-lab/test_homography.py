@@ -37,6 +37,11 @@ class HomographyTests(unittest.TestCase):
         self.assertEqual(result["mapped"][0], [2.0, 3.0])
         self.assertEqual(len(result["mapped"]), 2)
 
+    def test_map_rejects_non_finite_coordinates(self):
+        h = Homography.fit([(0,0),(1,0),(1,1),(0,1)], [(0,0),(1,0),(1,1),(0,1)])
+        with self.assertRaises(ValueError):
+            h.map((float("nan"), 0))
+
     def test_bad_json_file_is_reported(self):
         with tempfile.TemporaryDirectory() as directory:
             bad = Path(directory) / "bad.json"

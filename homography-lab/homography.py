@@ -54,9 +54,14 @@ class Homography:
 
     def map(self, point: Point) -> Point:
         x,y = map(float, point)
+        if not isfinite(x) or not isfinite(y):
+            raise ValueError("point coordinates must be finite")
         m = self.matrix
         w = m[2][0]*x + m[2][1]*y + m[2][2]
         if abs(w) < 1e-12:
             raise ValueError("point maps to infinity")
-        return ((m[0][0]*x + m[0][1]*y + m[0][2])/w,
-                (m[1][0]*x + m[1][1]*y + m[1][2])/w)
+        result = ((m[0][0]*x + m[0][1]*y + m[0][2])/w,
+                  (m[1][0]*x + m[1][1]*y + m[1][2])/w)
+        if not all(isfinite(value) for value in result):
+            raise ValueError("mapped coordinates are not finite")
+        return result

@@ -28,6 +28,10 @@ A JSON input file contains four source points, four matching destination points,
 
 Run `python3 cli.py example.json` from this directory. The tool prints the fitted matrix and mapped coordinates as JSON. It reports malformed files and invalid correspondences through argparse errors. No input is evaluated as code, and paths are read as plain UTF-8 data.
 
-## Tests
+## Known Issues (Resolved)
 
-Run `python3 -m unittest -v`; tests cover affine and perspective mappings, degeneracy rejection, CLI output, and malformed JSON.
+- `Homography.map` previously accepted NaN/infinite input coordinates and could return non-finite results. A regression test demonstrated NaN was silently propagated; mapping now rejects non-finite inputs and outputs.
+
+## Limitations
+
+The fit uses exactly four correspondences and is not a robust estimator for noisy point sets. Coordinates with extreme scale can be poorly conditioned; normalize input coordinates externally when needed.
