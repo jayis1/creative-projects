@@ -1,5 +1,7 @@
 """Dependency-free global and local pairwise sequence alignment."""
+import argparse
 from dataclasses import dataclass
+from pathlib import Path
 
 
 @dataclass(frozen=True)
@@ -30,7 +32,7 @@ def align(first: str, second: str, *, match: int = 2, mismatch: int = -1,
     if rows * cols > max_cells:
         raise ValueError(f"alignment requires {rows * cols} cells; limit is {max_cells}")
     scores = [[0] * cols for _ in range(rows)]
-    trace = [[0] * cols for _ in range(rows)]  # 1 diagonal, 2 up, 3 left
+    trace = [[0] * cols for _ in range(rows)]
     if mode == "global":
         for i in range(1, rows):
             scores[i][0], trace[i][0] = i * gap, 2
@@ -63,3 +65,52 @@ def align(first: str, second: str, *, match: int = 2, mismatch: int = -1,
             break
     return Alignment(best[0] if mode == "local" else scores[-1][-1],
                      "".join(reversed(out_a)), "".join(reversed(out_b)), (i, j), end)
+
+
+def read_fasta(path: str) -> tuple[str, str]:
+    """Read exactly two FASTA records, ignoring whitespace in sequence lines."""
+    records, current = [], None
+    try:
+        lines = Path(path).read_text(encoding="utf-8").splitlines()
+    except (OSError, UnicodeError) as exc:
+        raise ValueError(f"cannot read FASTA file: {exc}") from exc
+    for number, line in enumerate(lines, 1):
+        line = line.strip()
+        if not line:
+            continue
+        if line.startswith(">"):
+            if current is not None:
+                records.append("".join(current))
+            current = []
+        elif current is None:
+            raise ValueError(f"sequence data before FASTA header on line {number}")
+        else:
+            current.append("".join(line.split()))
+    if current is not None:
+        records.append("".join(current))
+    if len(records) != 2:
+        raise ValueError(f"expected exactly two FASTA records, found {len(records)}")
+    return records[0], records[1]
+
+
+def main(argv: list[str] | None = None) -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("fasta", help="input containing exactly two FASTA records")
+    parser.add_argument("--mode", choices=("global", "local"), default="global")
+    parser.add_argument("--max-cells", type=int, default=4_000_000)
+    parser.add_argument("--match", type=int, default=2)
+    parser.add_argument("--mismatch", type=int, default=-1)
+    parser.add_argument("--gap", type=int, default=-2)
+    args = parser.parse_args(argv)
+    try:
+        first, second = read_fasta(args.fasta)
+        result = align(first, second, match=args.match, mismatch=args.mismatch,
+                       gap=args.gap, mode=args.mode, max_cells=args.max_cells)
+    except (ValueError, TypeError) as exc:
+        parser.error(str(exc))
+    print(f"score: {result.score}\nstart: {result.start}\nend: {result.end}\n{result.first}\n{result.second}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
