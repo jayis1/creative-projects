@@ -156,3 +156,4 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [delta-debugger](./delta-debugger) | Predicate-preserving input minimization with ddmin, structured reducers, JSON CLI, and test accounting (Python stdlib) |
 | [homography-lab](./homography-lab) | Dependency-free planar projective transform fitting and coordinate mapping (Python stdlib) |
 | [graph-signal-lab](./graph-signal-lab) | Weighted-graph Laplacian, signal energy, and stable diffusion smoothing (Python stdlib) |
+| [sequence-aligner](./sequence-aligner) | Dependency-free global and local pairwise sequence alignment with bounded dynamic programming (Python) |
