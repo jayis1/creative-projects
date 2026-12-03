@@ -26,6 +26,8 @@ def align(first: str, second: str, *, match: int = 2, mismatch: int = -1,
         raise ValueError("mode must be 'global' or 'local'")
     if any(type(x) is not int for x in (match, mismatch, gap, max_cells)):
         raise TypeError("scores and max_cells must be integers")
+    if gap > 0:
+        raise ValueError("gap penalty must be non-positive")
     if max_cells < 1:
         raise ValueError("max_cells must be positive")
     rows, cols = len(first) + 1, len(second) + 1

@@ -27,7 +27,11 @@ GATTACA
 GCATGCU
 ```
 
-Run `python3 aligner.py sample.fa --mode local` (and optionally `--match`, `--mismatch`, `--gap`, `--max-cells`). Run checks with `python3 -m unittest -v`. No third-party dependencies.
+Run `python3 aligner.py sample.fa --mode local` (and optionally `--match`, `--mismatch`, `--gap` where gap must be non-positive, and `--max-cells`). Run checks with `python3 -m unittest -v`. No third-party dependencies.
+
+## Known Issues (Resolved)
+
+- Positive gap scores could reward arbitrarily extending gaps and violate the intended penalty model. Reproduced with `align("A", "T", gap=1)`; alignment now rejects positive gap scores, covered by a regression test.
 
 ## Scope and limitations
 

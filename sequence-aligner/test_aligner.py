@@ -31,6 +31,10 @@ class AlignTests(unittest.TestCase):
             with self.assertRaises(ValueError):
                 read_fasta(str(path))
 
+    def test_positive_gap_penalty_is_rejected(self):
+        with self.assertRaises(ValueError):
+            align("A", "T", gap=1)
+
     def test_cell_budget(self):
         with self.assertRaises(ValueError):
             align("AAAA", "TTTT", max_cells=4)
