@@ -1,6 +1,6 @@
 import math
 import unittest
-from optics import Segment, intersect, propagate
+from optics import Segment, intersect, propagate, refract
 
 class OpticsTests(unittest.TestCase):
     def test_normal_incidence_snell_path(self):
@@ -12,6 +12,18 @@ class OpticsTests(unittest.TestCase):
         pts=propagate((0,0),(1,0),[wall],max_bounces=1)
         self.assertAlmostEqual(pts[1][0],5.0)
         self.assertAlmostEqual(pts[1][1],0.0)
+    def test_explicit_refraction_and_tir_results(self):
+        out, reflected=refract((1,0),(-1,0),1.0,1.5)
+        self.assertFalse(reflected)
+        self.assertAlmostEqual(out[0],1.0)
+        self.assertAlmostEqual(out[1],0.0)
+        out, reflected=refract((-0.5,math.sqrt(0.75)),(1,0),1.5,1.0)
+        self.assertTrue(reflected)
+        self.assertGreater(out[0],0.0)
+        self.assertAlmostEqual(math.hypot(*out),1.0)
+    def test_invalid_refraction_normal(self):
+        with self.assertRaises(ValueError): refract((1,0),(1,0),1.0,1.5)
+        with self.assertRaises(ValueError): refract((1,0),(-1,0),1.0,0)
     def test_total_internal_reflection(self):
         # Ray approaches from right (high-index side) at 60 degrees to normal.
         wall=Segment((0,-10),(0,10),1.0,1.5)

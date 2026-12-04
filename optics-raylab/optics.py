@@ -56,6 +56,19 @@ def intersect(origin: Vec, direction: Vec, segment: Segment, eps: float=1e-10) -
     else: normal=raw; nfrom,n_to=segment.n_left,segment.n_right
     return Hit(t,add(origin,mul(d,t)),normal,nfrom,n_to)
 
+def refract(direction: Vec, normal: Vec, n_from: float, n_to: float) -> tuple[Vec, bool]:
+    """Return outgoing unit direction and whether the event was total reflection."""
+    _index(n_from); _index(n_to)
+    d=unit(direction); n=unit(normal)
+    if dot(d,n)>1e-12: raise ValueError('normal must oppose the incident direction')
+    cosi=max(0.0,min(1.0,-dot(d,n)))
+    eta=n_from/n_to
+    k=1-eta*eta*(1-cosi*cosi)
+    if k<0:
+        return unit(add(d,mul(n,2*cosi))), True
+    return unit(add(mul(d,eta),mul(n,eta*cosi-sqrt(max(0.0,k))))), False
+
+
 def propagate(origin: Vec, direction: Vec, interfaces: Iterable[Segment], *, max_bounces: int=32, max_distance: float=1e6, epsilon: float=1e-8) -> list[Vec]:
     """Trace a single ray. Total internal reflection is handled exactly; stops at limits."""
     _point(origin); d=unit(direction)
@@ -71,13 +84,7 @@ def propagate(origin: Vec, direction: Vec, interfaces: Iterable[Segment], *, max
         hit=min(hits,key=lambda h:h.distance)
         if travelled+hit.distance>max_distance: break
         points.append(hit.point); travelled+=hit.distance
-        cosi=max(0.0,min(1.0,-dot(d,hit.normal)))
-        eta=hit.n_from/hit.n_to
-        k=1-eta*eta*(1-cosi*cosi)
-        if k<0: # Total internal reflection.
-            d=unit(add(d,mul(hit.normal,2*cosi)))
-        else:
-            d=unit(add(mul(d,eta),mul(hit.normal,eta*cosi-sqrt(max(0.0,k)))))
+        d, _total_reflection = refract(d,hit.normal,hit.n_from,hit.n_to)
         origin=add(hit.point,mul(d,epsilon))
     return points
 

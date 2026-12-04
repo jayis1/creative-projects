@@ -6,6 +6,7 @@ A dependency-free 2D geometric-optics tracer for piecewise homogeneous media. Tr
 
 Each `Segment(a, b, n_left, n_right)` partitions the plane: the medium on the directed segment's left has `n_left`, and the right side has `n_right`. Rays use normalized vectors, finite segment intersection, and the vector Snell equation. Crossings at endpoints and parallel lines are ignored to avoid ambiguous corner physics. The bounded tracer returns the sequence of encountered points and stops when no surface remains, the bounce count is reached, or the distance budget is exhausted. This is a geometric model: it does not calculate wave interference, polarization, or Fresnel intensity.
 
+The public `refract(direction, normal, n_from, n_to)` helper returns a normalized outgoing direction and a boolean indicating total internal reflection; it validates the opposing normal and refractive indices. `propagate` uses this same routine for each surface interaction.
 ## Usage
 
 From this directory:
