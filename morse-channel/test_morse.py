@@ -23,6 +23,10 @@ class MorseTests(unittest.TestCase):
         payload = json.loads(output.call_args.args[0])
         self.assertEqual(payload, {'mode': 'encode', 'input': 'SOS', 'output': '... --- ...'})
 
+    def test_non_ascii_case_expansion_is_rejected(self):
+        with self.assertRaisesRegex(ValueError, 'unsupported'):
+            encode('ß')
+
     def test_unsupported_character(self):
         with self.assertRaisesRegex(ValueError, 'unsupported'):
             encode('hi☃')

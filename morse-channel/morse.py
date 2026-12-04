@@ -24,15 +24,16 @@ REVERSE = {code: char for char, code in LETTERS.items()}
 
 def encode(text: str) -> str:
     """Return Morse tokens separated by spaces and words by ' / '."""
-    words = text.upper().split()
+    words = text.split()
     if not words:
         return ""
     encoded_words = []
     for word in words:
-        unknown = [char for char in word if char not in LETTERS]
+        # Validate before case conversion: some Unicode characters expand (ß → SS).
+        unknown = [char for char in word if char.upper() not in LETTERS or len(char.upper()) != 1]
         if unknown:
             raise ValueError(f"unsupported character: {unknown[0]!r}")
-        encoded_words.append(" ".join(LETTERS[char] for char in word))
+        encoded_words.append(" ".join(LETTERS[char.upper()] for char in word))
     return " / ".join(encoded_words)
 
 
