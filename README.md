@@ -159,3 +159,4 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [homography-lab](./homography-lab) | Dependency-free planar projective transform fitting and coordinate mapping (Python stdlib) |
 | [graph-signal-lab](./graph-signal-lab) | Weighted-graph Laplacian, signal energy, and stable diffusion smoothing (Python stdlib) |
 | [sequence-aligner](./sequence-aligner) | Dependency-free global and local pairwise sequence alignment with bounded dynamic programming (Python) |
+| [streaming-quantiles](./streaming-quantiles) | Deterministic bounded-memory streaming quantile sketch with weighted centroids (Python stdlib) |
