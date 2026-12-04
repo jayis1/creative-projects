@@ -160,3 +160,4 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [graph-signal-lab](./graph-signal-lab) | Weighted-graph Laplacian, signal energy, and stable diffusion smoothing (Python stdlib) |
 | [sequence-aligner](./sequence-aligner) | Dependency-free global and local pairwise sequence alignment with bounded dynamic programming (Python) |
 | [streaming-quantiles](./streaming-quantiles) | Deterministic bounded-memory streaming quantile sketch with weighted centroids (Python stdlib) |
+| [optics-raylab](./optics-raylab) | 2D geometric-optics tracer with Snell refraction, total internal reflection, and bounded line-interface ray tracing (Python stdlib) |
