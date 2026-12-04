@@ -16,4 +16,6 @@ for latency in (10, 12, 14, 100, 18):
 print(s.quantile(0.5))
 ```
 
+The sketch also supports `add_many(iterable)` and `merge(other)` for batching and combining summaries. Merging replays the source's weighted centroid values through the target compressor, so memory stays bounded by the target capacity (the source is not mutated).
+
 Run the built-in tests from this directory with `python3 -m unittest -v`.

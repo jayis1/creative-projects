@@ -16,7 +16,14 @@ class QuantileTests(unittest.TestCase):
         self.assertLessEqual(len(s.centroids), 7)
         self.assertEqual(sum(c.weight for c in s.centroids), s.count)
 
-    def test_invalid_inputs(self):
+    def test_bulk_add_and_merge(self):
+        left, right = QuantileSketch(8), QuantileSketch(8)
+        left.add_many([1, 2])
+        right.add_many([3, 4])
+        left.merge(right)
+        self.assertEqual(left.count, 4)
+        self.assertEqual([c.mean for c in left.centroids], [1, 2, 3, 4])
+
         with self.assertRaises(ValueError): QuantileSketch(1)
         s = QuantileSketch()
         for value in (float('nan'), float('inf')):

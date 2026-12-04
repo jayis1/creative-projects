@@ -60,6 +60,11 @@ class QuantileSketch:
             cumulative += c.weight
         return self._centroids[-1].mean
 
+    def add_many(self, values) -> None:
+        """Consume an iterable of observations using the same validation as add."""
+        for value in values:
+            self.add(value)
+
     def merge(self, other: "QuantileSketch") -> None:
         if not isinstance(other, QuantileSketch):
             raise TypeError("other must be a QuantileSketch")
