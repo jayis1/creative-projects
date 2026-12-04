@@ -51,11 +51,10 @@ class QuantileSketch:
             raise ValueError("q must be finite and in [0, 1]")
         if not self.count:
             raise ValueError("quantile of empty sketch")
-        target = q * (self.count - 1)
+        target = int(q * (self.count - 1) + 0.5)
         cumulative = 0
         for c in self._centroids:
-            midpoint = cumulative + (c.weight - 1) / 2
-            if target <= midpoint:
+            if target < cumulative + c.weight:
                 return c.mean
             cumulative += c.weight
         return self._centroids[-1].mean

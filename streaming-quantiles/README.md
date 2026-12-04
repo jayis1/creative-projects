@@ -4,7 +4,12 @@ A dependency-free streaming quantile sketch for approximate median and percentil
 
 ## How it works
 
-Each value enters a sorted centroid list. When capacity is exceeded, the adjacent pair with the smallest combined weight is replaced by its weighted mean. This compact algorithm is deterministic and easy to inspect; it is an approximation, not a statistical guarantee like GK or t-digest. Its error can grow for adversarial distributions, so validate against workload-specific tolerances.
+Each value enters a sorted centroid list. When capacity is exceeded, the adjacent pair with the smallest combined weight is replaced by its weighted mean. For uncompressed observations, `quantile(q)` selects the nearest rank, rounding `q * (n - 1)` to the nearest index; compressed summaries return the centroid covering that rank. The sketch is an approximation, not a statistical guarantee like GK or t-digest. Its error can grow for adversarial distributions, so validate against workload-specific tolerances.
+
+## Known Issues (Resolved)
+
+- Fixed nearest-rank selection for upper quantiles: q=0.75 over four uncompressed values previously advanced to the maximum; regression coverage now verifies the correct rank.
+- Remaining limitation: the greedy adjacent-centroid compressor has no formal rank-error bound and can perform poorly on skewed/adversarial data.
 
 ## Usage
 

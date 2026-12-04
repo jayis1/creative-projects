@@ -8,6 +8,7 @@ class QuantileTests(unittest.TestCase):
         for x in [9, 1, 5, 3]: s.add(x)
         self.assertEqual(s.quantile(0), 1)
         self.assertEqual(s.quantile(0.5), 5)
+        self.assertEqual(s.quantile(0.75), 5)
         self.assertEqual(s.quantile(1), 9)
 
     def test_bounded_and_weight_conservation(self):
