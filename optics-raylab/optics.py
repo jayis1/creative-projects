@@ -69,6 +69,26 @@ def refract(direction: Vec, normal: Vec, n_from: float, n_to: float) -> tuple[Ve
     return unit(add(mul(d,eta),mul(n,eta*cosi-sqrt(max(0.0,k))))), False
 
 
+def trace_bundle(origin: Vec, directions: Iterable[Vec], interfaces: Iterable[Segment], *, max_bounces: int=32, max_distance: float=1e6, epsilon: float=1e-8) -> list[list[Vec]]:
+    """Trace multiple rays from one origin against a shared interface scene.
+
+    Directions are consumed once and results preserve their input order. Each
+    path is independent; no ray-to-ray interaction or intensity is modeled.
+    """
+    _point(origin)
+    rays = tuple(directions)
+    walls = tuple(interfaces)
+    if not all(isinstance(w, Segment) for w in walls):
+        raise TypeError('interfaces must contain Segment values')
+    # Validate all directions before tracing so malformed input fails atomically.
+    for direction in rays:
+        _point(direction)
+        unit(direction)
+    return [propagate(origin, direction, walls, max_bounces=max_bounces,
+                      max_distance=max_distance, epsilon=epsilon)
+            for direction in rays]
+
+
 def propagate(origin: Vec, direction: Vec, interfaces: Iterable[Segment], *, max_bounces: int=32, max_distance: float=1e6, epsilon: float=1e-8) -> list[Vec]:
     """Trace a single ray. Total internal reflection is handled exactly; stops at limits."""
     _point(origin); d=unit(direction)
