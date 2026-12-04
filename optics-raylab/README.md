@@ -21,3 +21,7 @@ print(path)
 Run the included tests with `python3 -m unittest -v` and a smoke example with `python3 optics.py`.
 
 Invalid/non-finite coordinates, nonpositive refractive indices, zero directions, and invalid limits raise `ValueError`. Inputs are offline and deterministic.
+
+## Known Issues (Resolved)
+
+- Boolean `max_bounces` values were accepted because Python treats `bool` as an `int`; the bound now rejects booleans. Regression coverage verifies `True` raises `ValueError`.

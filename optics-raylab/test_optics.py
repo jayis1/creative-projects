@@ -39,6 +39,7 @@ class OpticsTests(unittest.TestCase):
         with self.assertRaises(ValueError): Segment((0,0),(1,0),0,1)
         with self.assertRaises(ValueError): propagate((0,0),(0,0),[])
         with self.assertRaises(ValueError): propagate((0,0),(1,0),[],max_bounces=-1)
+        with self.assertRaises(ValueError): propagate((0,0),(1,0),[],max_bounces=True)
     def test_limits(self):
         s=Segment((2,-5),(2,5),1,1.5)
         self.assertEqual(propagate((0,0),(1,0),[s],max_distance=1),[(0,0)])

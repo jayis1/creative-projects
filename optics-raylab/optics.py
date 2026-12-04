@@ -72,7 +72,7 @@ def refract(direction: Vec, normal: Vec, n_from: float, n_to: float) -> tuple[Ve
 def propagate(origin: Vec, direction: Vec, interfaces: Iterable[Segment], *, max_bounces: int=32, max_distance: float=1e6, epsilon: float=1e-8) -> list[Vec]:
     """Trace a single ray. Total internal reflection is handled exactly; stops at limits."""
     _point(origin); d=unit(direction)
-    if not isinstance(max_bounces,int) or max_bounces<0: raise ValueError('max_bounces must be a nonnegative integer')
+    if isinstance(max_bounces,bool) or not isinstance(max_bounces,int) or max_bounces<0: raise ValueError('max_bounces must be a nonnegative integer')
     if not isfinite(max_distance) or max_distance<=0: raise ValueError('max_distance must be finite and positive')
     if not isfinite(epsilon) or epsilon<=0: raise ValueError('epsilon must be finite and positive')
     walls=tuple(interfaces)
