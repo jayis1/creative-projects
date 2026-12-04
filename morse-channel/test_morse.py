@@ -14,6 +14,15 @@ class MorseTests(unittest.TestCase):
         self.assertEqual(encode('   '), '')
         self.assertEqual(decode(''), '')
 
+    def test_cli_json_envelope(self):
+        import json
+        from morse import main
+        from unittest.mock import patch
+        with patch('sys.argv', ['morse.py', 'encode', 'SOS', '--json']), patch('builtins.print') as output:
+            self.assertEqual(main(), 0)
+        payload = json.loads(output.call_args.args[0])
+        self.assertEqual(payload, {'mode': 'encode', 'input': 'SOS', 'output': '... --- ...'})
+
     def test_unsupported_character(self):
         with self.assertRaisesRegex(ValueError, 'unsupported'):
             encode('hi☃')

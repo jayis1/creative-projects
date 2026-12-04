@@ -9,12 +9,12 @@ A fixed International Morse lookup table maps each supported ASCII character to 
 ## Usage
 
 ```sh
-python3 morse.py encode "Hello, world!"
-# .... . .-.. .-.. --- --..-- / .-- --- .-. .-.. -.. -.-.--
+python3 morse.py encode "Hello, world!" --json
+# JSON envelope includes mode, original input, and encoded output
 python3 morse.py decode "... --- ..."
 # SOS
 printf 'SOS\n' | python3 morse.py encode
 python3 -m unittest -v
 ```
 
-Supported punctuation: `. , ? ' ! / ( ) & : ; = + - _ " $ @`. Unsupported characters and invalid Morse tokens produce a clear CLI error.
+Pass `--json` to emit a machine-readable object with `mode`, `input`, and `output` fields. Standard output remains plain Morse or decoded text without that option. Supported punctuation: `. , ? ' ! / ( ) & : ; = + - _ " $ @`. Unsupported characters and invalid Morse tokens produce a clear CLI error.

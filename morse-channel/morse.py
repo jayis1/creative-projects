@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import json
 import sys
 
 
@@ -60,12 +61,17 @@ def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("mode", choices=("encode", "decode"))
     parser.add_argument("text", nargs="*", help="input; read stdin when omitted")
+    parser.add_argument("--json", action="store_true", help="emit a JSON result envelope")
     args = parser.parse_args(argv)
     source = " ".join(args.text) if args.text else sys.stdin.read().rstrip("\n")
     try:
-        print(encode(source) if args.mode == "encode" else decode(source))
+        output = encode(source) if args.mode == "encode" else decode(source)
     except ValueError as exc:
         parser.error(str(exc))
+    if args.json:
+        print(json.dumps({"mode": args.mode, "input": source, "output": output}, ensure_ascii=False))
+    else:
+        print(output)
     return 0
 
 
