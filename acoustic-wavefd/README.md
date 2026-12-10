@@ -1,0 +1,26 @@
+# acoustic-wavefd
+
+A dependency-free 2-D acoustic pressure-wave simulator using a first-order staggered-grid finite-difference scheme.
+
+## How it works
+
+Pressure is cell-centered while horizontal and vertical particle velocities live on cell faces. Each timestep updates velocity from pressure gradients, then pressure from velocity divergence. A configurable exponential sponge attenuates outgoing waves near boundaries. The timestep is validated against the 2-D CFL stability bound.
+
+## Usage
+
+From this directory run `python3 -m unittest -v`. Library example:
+
+```python
+from solver import Acoustic2D, Grid
+sim = Acoustic2D(Grid(nx=41, ny=41, dx=1.0, dy=1.0, dt=0.2, speed=1.0), sponge=5)
+sim.step(lambda y, x, t: 1.0 if (y, x) == (20, 20) and t == 0 else 0.0)
+for _ in range(40):
+    sim.step()
+print(sim.sample(20, 18), sim.energy())
+```
+
+Source callback receives `(row, column, time)` and returns pressure increment. Grid dimensions must be at least 3; physical parameters must be finite and positive. The solver currently uses constant wave speed and fixed outer pressure boundaries. No external dependencies.
+
+## Known Issues (Resolved)
+
+None identified in the Phase 1 review; Phase 3 will record any reproducible fixes.
