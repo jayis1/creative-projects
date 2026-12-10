@@ -22,4 +22,4 @@ print(traces[(20, 25)][-1], sim.energy())
 
 ## Known Issues (Resolved)
 
-None identified in the Phase 1 review; Phase 3 will record any reproducible fixes.
+- Boolean values were accepted as numeric time/grid/damping parameters because Python treats `bool` as an integer. Reproduced with `ricker(True, 1)` before the fix; physical numeric inputs now reject booleans and non-numeric types.

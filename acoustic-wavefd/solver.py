@@ -4,7 +4,7 @@ import math
 
 def ricker(time, frequency):
     """Unit-peak Ricker wavelet centered at time zero."""
-    if not math.isfinite(time) or not math.isfinite(frequency) or frequency <= 0:
+    if isinstance(time, bool) or isinstance(frequency, bool) or not isinstance(time, (int, float)) or not isinstance(frequency, (int, float)) or not math.isfinite(time) or not math.isfinite(frequency) or frequency <= 0:
         raise ValueError("time must be finite and frequency finite and positive")
     a = math.pi * frequency * time
     if abs(a) > 27:  # Prevent overflow in the squared Gaussian tail.
@@ -25,8 +25,9 @@ class Grid:
     def validate(self):
         if any(type(n) is not int or n < 3 for n in (self.nx, self.ny)):
             raise ValueError("nx and ny must be integers >= 3")
-        if any(not math.isfinite(v) or v <= 0 for v in (self.dx, self.dy, self.dt, self.speed)):
-            raise ValueError("spacing, timestep, and speed must be finite and positive")
+        numeric = (self.dx, self.dy, self.dt, self.speed)
+        if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) or v <= 0 for v in numeric):
+            raise ValueError("spacing, timestep, and speed must be finite positive numbers")
         if self.speed * self.dt * math.sqrt(self.dx**-2 + self.dy**-2) > 1:
             raise ValueError("timestep violates the 2-D CFL stability limit")
 
@@ -36,8 +37,8 @@ class Acoustic2D:
         grid.validate()
         if type(sponge) is not int or sponge < 0 or sponge * 2 >= min(grid.nx, grid.ny):
             raise ValueError("sponge must be a nonnegative integer smaller than half the grid")
-        if not math.isfinite(damping) or damping < 0:
-            raise ValueError("damping must be finite and nonnegative")
+        if isinstance(damping, bool) or not isinstance(damping, (int, float)) or not math.isfinite(damping) or damping < 0:
+            raise ValueError("damping must be a finite nonnegative number")
         self.g, self.sponge, self.damping = grid, sponge, damping
         self.p = [[0.0]*grid.nx for _ in range(grid.ny)]
         self.vx = [[0.0]*(grid.nx+1) for _ in range(grid.ny)]
