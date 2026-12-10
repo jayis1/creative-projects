@@ -2,6 +2,24 @@
 from dataclasses import dataclass
 import math
 
+def point_source(x, y, *, amplitude=1.0, frequency=1.0, delay=0.0):
+    """Create a Ricker-wavelet source callback at grid coordinate ``(x, y)``."""
+    if type(x) is not int or type(y) is not int or x < 0 or y < 0:
+        raise ValueError("source coordinates must be nonnegative integers")
+    values = (amplitude, frequency, delay)
+    if any(isinstance(v, bool) or not isinstance(v, (int, float)) or not math.isfinite(v) for v in values):
+        raise ValueError("amplitude, frequency, and delay must be finite numbers")
+    if frequency <= 0:
+        raise ValueError("frequency must be positive")
+
+    def source(row, column, time):
+        if (column, row) != (x, y):
+            return 0.0
+        return amplitude * ricker(time - delay, frequency)
+
+    return source
+
+
 def ricker(time, frequency):
     """Unit-peak Ricker wavelet centered at time zero."""
     if isinstance(time, bool) or isinstance(frequency, bool) or not isinstance(time, (int, float)) or not isinstance(frequency, (int, float)) or not math.isfinite(time) or not math.isfinite(frequency) or frequency <= 0:
