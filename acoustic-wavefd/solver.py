@@ -2,6 +2,17 @@
 from dataclasses import dataclass
 import math
 
+def ricker(time, frequency):
+    """Unit-peak Ricker wavelet centered at time zero."""
+    if not math.isfinite(time) or not math.isfinite(frequency) or frequency <= 0:
+        raise ValueError("time must be finite and frequency finite and positive")
+    a = math.pi * frequency * time
+    if abs(a) > 27:  # Prevent overflow in the squared Gaussian tail.
+        return 0.0
+    q = a*a
+    return (1.0 - 2.0*q) * math.exp(-q)
+
+
 @dataclass(frozen=True)
 class Grid:
     nx: int
@@ -59,6 +70,22 @@ class Acoustic2D:
         self.p = nxt
         self.steps += 1
         return self.p
+
+    def run(self, steps, source=None, receivers=()):
+        """Advance a bounded number of steps and return receiver pressure traces."""
+        if type(steps) is not int or steps < 0:
+            raise ValueError("steps must be a nonnegative integer")
+        points = tuple(receivers)
+        for point in points:
+            if not isinstance(point, (tuple, list)) or len(point) != 2:
+                raise ValueError("receivers must be (x, y) pairs")
+            self.sample(point[0], point[1])
+        traces = {tuple(point): [] for point in points}
+        for _ in range(steps):
+            self.step(source)
+            for point, values in traces.items():
+                values.append(self.sample(*point))
+        return traces
 
     def sample(self, x, y):
         if type(x) is not int or type(y) is not int or not (0 <= x < self.g.nx and 0 <= y < self.g.ny):

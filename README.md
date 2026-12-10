@@ -162,4 +162,4 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [streaming-quantiles](./streaming-quantiles) | Deterministic bounded-memory streaming quantile sketch with weighted centroids (Python stdlib) |
 | [optics-raylab](./optics-raylab) | 2D geometric-optics tracer with Snell refraction, total internal reflection, and bounded line-interface ray tracing (Python stdlib) |
 | [morse-channel](./morse-channel) | Validated International Morse encoder/decoder with word separators, punctuation, CLI, and tests (Python stdlib) |
-| [acoustic-wavefd](./acoustic-wavefd) | Staggered-grid 2-D acoustic wave solver with CFL validation and sponge boundaries (Python stdlib) |
+| [acoustic-wavefd](./acoustic-wavefd) | Staggered-grid 2-D acoustic wave solver with CFL validation, sponge boundaries, Ricker pulses, and receiver traces (Python stdlib) |
