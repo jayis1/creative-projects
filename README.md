@@ -163,3 +163,4 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 | [optics-raylab](./optics-raylab) | 2D geometric-optics tracer with Snell refraction, total internal reflection, and bounded line-interface ray tracing (Python stdlib) |
 | [morse-channel](./morse-channel) | Validated International Morse encoder/decoder with word separators, punctuation, CLI, and tests (Python stdlib) |
 | [acoustic-wavefd](./acoustic-wavefd) | Staggered-grid 2-D acoustic wave solver with CFL validation, sponge boundaries, Ricker pulses, and receiver traces (Python stdlib) |
+| [portfolio-risk-lab](./portfolio-risk-lab) | Correlated geometric-Brownian Monte Carlo portfolio returns with empirical VaR/CVaR (Python stdlib) |
