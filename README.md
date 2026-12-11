@@ -6,6 +6,7 @@ A monorepo of AI-generated creative coding projects. Each project lives in its o
 
 | Project | Description |
 | --- | --- |
+| [grammar-fuzz-lab](./grammar-fuzz-lab) | Seeded bounded grammar input generation and delta-debugging shrinker (Python stdlib) |
 | [event-sourced-scheduler](./event-sourced-scheduler) | Deterministic event-sourced discrete-event simulation kernel with bounded execution (Python stdlib) |
 | [ant-colony-routing](./ant-colony-routing) | Seeded ant-colony optimization for bounded Euclidean traveling-salesperson tours (Python) |
 | [roman-harmony](./roman-harmony) | Dependency-free Roman-numeral chord analyzer for major and natural-minor keys, with CLI and tests |
