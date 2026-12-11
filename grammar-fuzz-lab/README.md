@@ -16,18 +16,19 @@ expr = (<expr>+<digit>) | <digit>
 digit = 0 | 1 | 2 | 3
 ```
 
-Generate five cases deterministically:
+Generate five cases deterministically (optionally require unique outputs):
 
 ```sh
 python3 fuzzlab.py expr.grammar --start start --count 5 --seed 42
 ```
 
-Use the library:
+Python callers can request a unique batch with a bounded retry budget:
 
 ```python
 from fuzzlab import load, minimize_failure
-cases = [load("expr.grammar").generate("start", seed=i) for i in range(10)]
+grammar = load("expr.grammar")
+cases = grammar.generate_many("start", 10, seed=7, unique=True)
 smallest = minimize_failure("prefixBADsuffix", lambda s: "BAD" in s)
 ```
 
-Run tests with `python3 -m unittest -v`. CLI count is capped at 10,000, and generation defaults to depth 20 and output 10,000 characters. Alternatives use `|`; there is no quoting/escaping syntax. Shrinking operates on characters, not grammar structure, and a user predicate may be expensive or have side effects.
+Run tests with `python3 -m unittest -v`. `generate_many` supports reproducible batches, optional uniqueness, and a bounded retry budget; it rejects requests over 10,000. Alternatives use `|`; there is no quoting/escaping syntax. Shrinking operates on characters, not grammar structure, and a user predicate may be expensive or have side effects.

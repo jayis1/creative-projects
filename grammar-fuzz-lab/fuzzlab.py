@@ -38,6 +38,27 @@ class Grammar:
         if len(result) > max_output: raise ValueError("generated output exceeds limit")
         return result
 
+    def generate_many(self, start: str, count: int, *, seed: int = 0,
+                      unique: bool = False, max_depth: int = 20,
+                      max_output: int = 10000) -> list[str]:
+        """Generate a reproducible batch; unique mode has a bounded retry budget."""
+        if count < 0 or count > 10000:
+            raise ValueError("count must be between 0 and 10000")
+        rng = random.Random(seed)
+        output, seen = [], set()
+        attempts = 0
+        limit = max(count * 20, count)
+        while len(output) < count and attempts < limit:
+            attempts += 1
+            item = self.generate(start, seed=rng.getrandbits(64), max_depth=max_depth,
+                                 max_output=max_output)
+            if not unique or item not in seen:
+                output.append(item)
+                seen.add(item)
+        if len(output) != count:
+            raise ValueError(f"could only generate {len(output)} unique cases (requested {count})")
+        return output
+
 def minimize_failure(text: str, predicate: Callable[[str], bool]) -> str:
     """Return a 1-minimal character-deletion reduction preserving predicate."""
     if not predicate(text): raise ValueError("input does not satisfy failure predicate")
