@@ -22,5 +22,9 @@ class EngineTests(unittest.TestCase):
         self.assertEqual(report["paths"], 5)
         self.assertEqual(set(report["tail_risk"]), {"0.8", "0.95"})
 
+    def test_extreme_volatility_rejected(self):
+        with self.assertRaises(ValueError):
+            simulate([1.0], [1000.0], [[1.0]], paths=1)
+
 if __name__ == "__main__":
     unittest.main()

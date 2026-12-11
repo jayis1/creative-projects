@@ -35,8 +35,10 @@ def simulate(weights: list[float], volatilities: list[float], correlation: list[
         raise ValueError("weights, volatilities, and correlation dimensions must agree")
     if any(not math.isfinite(x) for x in weights + volatilities) or not math.isfinite(annual_drift):
         raise ValueError("inputs must be finite")
-    if any(v < 0 for v in volatilities) or sum(abs(w) for w in weights) > 100:
-        raise ValueError("volatility must be nonnegative and gross exposure at most 100")
+    if abs(annual_drift) > 10:
+        raise ValueError("annual_drift magnitude must not exceed 10")
+    if any(v < 0 for v in volatilities) or max(volatilities, default=0) > 10 or sum(abs(w) for w in weights) > 100:
+        raise ValueError("volatility must be between 0 and 10; gross exposure at most 100")
     if type(paths) is not int or not 1 <= paths <= 1_000_000:
         raise ValueError("paths must be an integer from 1 to 1000000")
     if type(horizon_days) is not int or not 1 <= horizon_days <= 36500:

@@ -16,6 +16,10 @@ Create `scenario.json`:
 
 Run `python3 main.py scenario.json` from this directory. The report includes the path count, mean/worst return, and separate VaR/CVaR estimates at every requested confidence. Optional `annual_drift` defaults to 0.0; optional `confidences` defaults to `[0.95, 0.99]`. Test with `python3 -m unittest -v`.
 
+## Known Issues (Resolved)
+
+- Extreme but finite annualized volatility values could overflow the GBM exponential at long horizons. Added bounds (volatility and drift magnitudes at most 10) and a regression test confirming excessive volatility is rejected before simulation.
+
 ## Scope and limitations
 
-This is an educational historical-free model, not investment advice. It assumes lognormal returns, constant volatility/correlation, and a single horizon; it omits jumps, changing regimes, transaction costs, and calibration to market data. Correlation must be positive definite.
+This is an educational historical-free model, not investment advice. It assumes lognormal returns, constant volatility/correlation, and a single horizon; it omits jumps, changing regimes, transaction costs, and calibration to market data. Correlation must be positive definite. Per-asset annualized volatility is bounded to 0–10 (0–1000%) to prevent non-finite arithmetic at the model's maximum horizon.
