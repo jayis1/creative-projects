@@ -30,5 +30,8 @@ grammar = load("expr.grammar")
 cases = grammar.generate_many("start", 10, seed=7, unique=True)
 smallest = minimize_failure("prefixBADsuffix", lambda s: "BAD" in s)
 ```
-
 Run tests with `python3 -m unittest -v`. `generate_many` supports reproducible batches, optional uniqueness, and a bounded retry budget; it rejects requests over 10,000. Alternatives use `|`; there is no quoting/escaping syntax. Shrinking operates on characters, not grammar structure, and a user predicate may be expensive or have side effects.
+
+## Known Issues (Resolved)
+
+- The Phase 3 source review and edge-case regression pass found no reproducible implementation defects to fix. Tests now explicitly cover terminal expansion at the depth boundary, empty grammars, and minimizer rejection of non-failing input. The behaviors were already correct; no bug fixes are claimed.
