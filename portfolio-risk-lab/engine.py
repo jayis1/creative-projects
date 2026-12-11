@@ -1,6 +1,5 @@
 """Deterministic Monte Carlo portfolio risk estimates using correlated GBM."""
 from __future__ import annotations
-
 import math
 import random
 
@@ -46,16 +45,14 @@ def simulate(weights: list[float], volatilities: list[float], correlation: list[
     if any(abs(correlation[i][i] - 1.0) > 1e-10 for i in range(n)):
         raise ValueError("correlation diagonal must equal 1")
     rng = random.Random(seed)
-    scale = math.sqrt(horizon_days / 252)
-    drift = annual_drift * horizon_days / 252
+    year_fraction = horizon_days / 252
     results = []
     for _ in range(paths):
         z = [rng.gauss(0, 1) for _ in range(n)]
         correlated = [sum(lower[i][j] * z[j] for j in range(i + 1)) for i in range(n)]
-        value = sum(w * (math.exp((drift - 0.5 * vol * vol * horizon_days / 252)
-                                  + vol * scale * shock) - 1)
-                    for w, vol, shock in zip(weights, volatilities, correlated))
-        results.append(value)
+        results.append(sum(w * (math.exp((annual_drift - 0.5 * vol * vol) * year_fraction
+                           + vol * math.sqrt(year_fraction) * shock) - 1)
+                           for w, vol, shock in zip(weights, volatilities, correlated)))
     return results
 
 
@@ -70,3 +67,15 @@ def risk_metrics(returns: list[float], confidence: float = 0.95) -> dict[str, fl
     tail = ordered[:index + 1]
     return {"var": -ordered[index], "cvar": -sum(tail) / len(tail),
             "mean_return": sum(ordered) / len(ordered), "worst_return": ordered[0]}
+
+
+def risk_report(returns: list[float], confidences: list[float] | None = None) -> dict:
+    """Summarize a sample and report tail risk at multiple confidence levels."""
+    levels = confidences if confidences is not None else [0.95, 0.99]
+    if not levels or len(set(levels)) != len(levels):
+        raise ValueError("confidence levels must be non-empty and unique")
+    metrics = [risk_metrics(returns, level) for level in levels]
+    return {"paths": len(returns), "mean_return": metrics[0]["mean_return"],
+            "worst_return": metrics[0]["worst_return"],
+            "tail_risk": {str(level): {"var": item["var"], "cvar": item["cvar"]}
+                          for level, item in zip(levels, metrics)}}

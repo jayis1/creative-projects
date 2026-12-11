@@ -11,10 +11,10 @@ The correlation matrix is factored by Cholesky decomposition. Each path draws st
 Create `scenario.json`:
 
 ```json
-{"weights":[0.6,0.4],"volatilities":[0.18,0.28],"correlation":[[1,0.35],[0.35,1]],"horizon_days":252,"paths":20000,"seed":42,"confidence":0.95}
+{"weights":[0.6,0.4],"volatilities":[0.18,0.28],"correlation":[[1,0.35],[0.35,1]],"horizon_days":252,"paths":20000,"seed":42,"confidences":[0.95,0.99]}
 ```
 
-Run `python3 main.py scenario.json` from this directory. Output includes `var`, `cvar`, `mean_return`, and `worst_return` (loss metrics are positive for losses). `annual_drift` defaults to 0.0. Test with `python3 -m unittest -v`.
+Run `python3 main.py scenario.json` from this directory. The report includes the path count, mean/worst return, and separate VaR/CVaR estimates at every requested confidence. Optional `annual_drift` defaults to 0.0; optional `confidences` defaults to `[0.95, 0.99]`. Test with `python3 -m unittest -v`.
 
 ## Scope and limitations
 
