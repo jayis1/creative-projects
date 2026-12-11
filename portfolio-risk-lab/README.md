@@ -16,9 +16,14 @@ Create `scenario.json`:
 
 Run `python3 main.py scenario.json` from this directory. The report includes the path count, mean/worst return, and separate VaR/CVaR estimates at every requested confidence. Optional `annual_drift` defaults to 0.0; optional `confidences` defaults to `[0.95, 0.99]`. Test with `python3 -m unittest -v`.
 
+## Scenario validation
+
+Scenario files must be JSON objects containing `weights`, `volatilities`, and `correlation`. Optional fields are `horizon_days`, `paths`, `seed`, `annual_drift`, and either `confidences` (a list, default `[0.95, 0.99]`) or legacy `confidence` (a single level); do not provide both. Misspelled/unknown fields are rejected instead of silently ignored. The seed must be an integer (booleans are not accepted). Invalid JSON, missing fields, and invalid simulation inputs produce a concise argparse error and a nonzero exit status.
+
 ## Known Issues (Resolved)
 
 - Extreme but finite annualized volatility values could overflow the GBM exponential at long horizons. Added bounds (volatility and drift magnitudes at most 10) and a regression test confirming excessive volatility is rejected before simulation.
+- Scenario inputs could silently ignore misspelled keys. The CLI now validates the top-level object and field names, and verifies seed type before simulation.
 
 ## Scope and limitations
 
